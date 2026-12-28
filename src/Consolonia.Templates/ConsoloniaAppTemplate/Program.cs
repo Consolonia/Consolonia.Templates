@@ -8,14 +8,15 @@ namespace ConsoloniaAppTemplate
         private static void Main(string[] args)
         {
             BuildAvaloniaApp()
+                .UseAutoDetectedConsole()
                 .StartWithConsoleLifetime(args);
         }
 
+        // Setup shared by every head (console, browser); each head adds its own console.
         public static AppBuilder BuildAvaloniaApp()
         {
             return AppBuilder.Configure<App>()
                 .UseConsolonia()
-                .UseAutoDetectedConsole()
                 .LogToException();
         }
     }
