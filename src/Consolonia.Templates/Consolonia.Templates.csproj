@@ -31,10 +31,13 @@
     <Target Name="VerifyTemplateConsoloniaVersion" BeforeTargets="Build;Pack">
         <PropertyGroup>
             <_TemplateProject>$(MSBuildThisFileDirectory)ConsoloniaAppTemplate\ConsoloniaAppTemplate.csproj</_TemplateProject>
-            <_TemplateProjectText>$([System.IO.File]::ReadAllText('$(_TemplateProject)'))</_TemplateProjectText>
-            <_ExpectedReference>Include=&quot;Consolonia&quot; Version=&quot;$(ConsoloniaVersion).</_ExpectedReference>
         </PropertyGroup>
-        <Error Condition="!$(_TemplateProjectText.Contains('$(_ExpectedReference)'))"
+        <!-- Read as XML, not text: CI runs a formatter that can put the attributes on separate lines. -->
+        <XmlPeek XmlInputPath="$(_TemplateProject)"
+                 Query="/Project/ItemGroup/PackageReference[@Include='Consolonia']/@Version">
+            <Output TaskParameter="Result" PropertyName="_TemplateConsoloniaVersion" />
+        </XmlPeek>
+        <Error Condition="!$(_TemplateConsoloniaVersion.StartsWith('$(ConsoloniaVersion).'))"
                Text="$(_TemplateProject) must reference Consolonia at a full 4-part version starting with '$(ConsoloniaVersion).' (ConsoloniaVersion in Directory.Build.props). Update whichever of the two is stale." />
     </Target>
 
