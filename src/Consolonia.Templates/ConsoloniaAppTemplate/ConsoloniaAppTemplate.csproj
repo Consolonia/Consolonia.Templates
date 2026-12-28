@@ -9,8 +9,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Consolonia" Version="12.1.4.15" />
-        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+        <PackageReference Include="Consolonia"
+                          Version="12.1.4.15" />
+        <PackageReference Include="CommunityToolkit.Mvvm"
+                          Version="8.4.0" />
     </ItemGroup>
 
 </Project>
